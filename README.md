@@ -1,6 +1,6 @@
 # Hermes Skills — Starter Pack
 
-Five skills curated for someone installing their first Hermes agent. Presented at the Leicester workshop.
+Seven skills curated for someone installing their first Hermes agent. Presented at the Leicester workshop.
 
 ## Install
 
@@ -10,12 +10,14 @@ hermes skills install tgoapple/skills/skill-authoring
 hermes skills install tgoapple/skills/obsidian-vault
 hermes skills install tgoapple/skills/pdf-document-processing
 hermes skills install tgoapple/skills/humanizer
+hermes skills install tgoapple/skills/persona-builder
+hermes skills install tgoapple/skills/user-profile
 ```
 
 Or all at once:
 
 ```bash
-for s in memory-discipline skill-authoring obsidian-vault pdf-document-processing humanizer; do
+for s in memory-discipline skill-authoring obsidian-vault pdf-document-processing humanizer persona-builder user-profile; do
   hermes skills install tgoapple/skills/$s
 done
 ```
@@ -29,6 +31,8 @@ done
 | `skill-authoring` | Solve once, save the procedure, never relearn it. What makes Hermes more than a chat box. |
 | `obsidian-vault` | The shared-brain pattern: human-readable markdown notes the agent reads and writes. |
 | `pdf-document-processing` | Day-one utility: contracts, receipts, reports, forms. Real paperwork on Monday morning. |
+| `persona-builder` | Gives the agent a character that survives model swaps — SOUL.md voice, values, boundaries. Identity lives in the file, not the weights. |
+| `user-profile` | Teaches the agent who you are — profile building, corrections, the 6-month filter. No more starting from zero every session. |
 
 ## Notes
 
