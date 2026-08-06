@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!--
+  One-page A4 handout / flyer template (weasyprint).
+  Renders to EXACTLY one A4 page with these metrics — verified via pymupdf
+  bounds check (lowest content ~86% of page height).
+  Render:  DYLD_LIBRARY_PATH=/opt/homebrew/lib python3 -m weasyprint this.html out.pdf
+  Layout:  kicker + centered title + subtitle, hairline rule, numbered skill
+           rows (name / desc / why-line), auto-pushed footer.
+  Tightening if it spills to 2 pages (orphan = page 2 holds only the footer):
+  reduce .page padding, .skill padding, h1/.name/.desc font sizes, section gaps.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One-Page Handout</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #111; background: #ffffff;
+  }
+  .page {
+    width: 210mm; height: 297mm;
+    padding: 16mm 22mm 12mm 22mm;
+    display: flex; flex-direction: column;
+  }
+  /* Header */
+  .header { text-align: center; margin-bottom: 7mm; }
+  .kicker {
+    font-size: 9pt; letter-spacing: 0.22em; text-transform: uppercase;
+    color: #777; margin-bottom: 4mm;
+  }
+  h1 { font-size: 24pt; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+  .subtitle {
+    margin-top: 3mm; font-size: 10pt; color: #555;
+    max-width: 140mm; margin-left: auto; margin-right: auto; line-height: 1.5;
+  }
+  /* Divider */
+  .rule { border: none; border-top: 0.6pt solid #ddd; margin: 6mm 0 6mm 0; }
+  /* Numbered rows */
+  .skill {
+    display: flex; gap: 8mm; padding: 4.5mm 0;
+    border-bottom: 0.6pt solid #eee; page-break-inside: avoid;
+  }
+  .skill:last-of-type { border-bottom: none; }
+  .num {
+    font-size: 17pt; font-weight: 700; color: #bbb;
+    line-height: 1.2; width: 12mm; flex-shrink: 0;
+  }
+  .body { flex: 1; }
+  .name { font-size: 13.5pt; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 1.2mm; }
+  .desc { font-size: 9.5pt; color: #333; line-height: 1.45; margin-bottom: 1.2mm; }
+  .why { font-size: 9pt; color: #888; line-height: 1.45; }
+  .why strong { color: #555; font-weight: 600; }
+  /* Footer */
+  .footer {
+    margin-top: auto; display: flex; justify-content: space-between;
+    align-items: baseline; border-top: 0.6pt solid #ddd; padding-top: 4mm;
+    font-size: 8.5pt; color: #999;
+  }
+  .footer .tag { letter-spacing: 0.14em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="kicker">Section Kicker</div>
+    <h1>Main title</h1>
+    <p class="subtitle">One-line context: what this is and why it matters, in under 25 words.</p>
+  </div>
+
+  <hr class="rule">
+
+  <div class="skill">
+    <div class="num">01</div>
+    <div class="body">
+      <div class="name">Item name</div>
+      <div class="desc">What it does, one or two sentences.</div>
+      <div class="why"><strong>Why first:</strong> the reason it earns this slot.</div>
+    </div>
+  </div>
+
+  <!-- duplicate the .skill block for items 02..N -->
+
+  <div class="footer">
+    <span class="tag">Brand — Handout</span>
+    <span>Descriptor · Descriptor · Descriptor</span>
+  </div>
+
+</div>
+</body>
+</html>
